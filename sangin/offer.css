@@ -24,7 +24,7 @@
 /* 1. 첫 화면: 혜택이 제목 */
 .of-hero {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; padding: 0 20px 28px;
-  background: linear-gradient(180deg, rgba(13,12,10,.15) 0%, rgba(13,12,10,.35) 35%, rgba(13,12,10,.92) 62%, #0d0c0a 80%), var(--img) center 18% / cover no-repeat;
+  background: linear-gradient(180deg, rgba(13,12,10,.15) 0%, rgba(13,12,10,.35) 35%, rgba(13,12,10,.92) 62%, #0d0c0a 80%), var(--img) var(--pos, center 18%) / cover no-repeat;
 }
 .of-mark { position: absolute; top: 14px; left: 20px; width: 78px; height: auto; }
 .of-kicker { display: inline-block; margin: 0 0 14px; padding: 6px 10px; background: rgba(13,12,10,.7); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: #fff; }
@@ -153,3 +153,80 @@
 .of-fine-tier { display: inline-block; margin-top: 4px; color: #8a847b; }
 .of-clock--text { font-size: clamp(34px, 10vw, 48px); }
 .of-sheet .done strong { font-size: 24px; }
+
+/* 첫 화면: 오픈 이벤트 띠 + 쿠폰 2장 (어반) */
+.of-band { display: block; width: fit-content; margin: 0 0 10px; padding: 6px 12px; background: var(--o); color: #0d0c0a; font-size: 15px; font-weight: 900; letter-spacing: .02em; }
+.of-hcoupons { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 16px 0 14px; padding: 0; list-style: none; }
+.of-hcoupons li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 14px 12px; background: var(--paper); color: var(--paper-ink);
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.of-hcoupons li:first-child { background: var(--o); color: #0d0c0a; }
+.of-hcoupons span { font-size: 13px; font-weight: 800; }
+.of-hcoupons b { font-size: 24px; font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.of-hcoupons em { font-style: normal; font-size: 12px; opacity: .75; }
+
+/* 트레이너: 나에게 맞는 선생님 고르기 */
+.of-trlist { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.of-tr { display: grid; grid-template-columns: 38% 1fr; gap: 0; background: #16130f; border: 1px solid var(--line); }
+.of-tr figure { margin: 0; overflow: hidden; background: #0d0c0a; }
+.of-tr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; aspect-ratio: 4 / 5; transition: transform .5s; }
+.of-tr:hover img { transform: scale(1.03); }
+.of-tr-in { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px; min-width: 0; }
+.of-tr-focus { margin: 0; font-size: 18px; font-weight: 900; color: var(--o); letter-spacing: -.04em; line-height: 1.25; }
+.of-tr h3 { font-size: 17px; font-weight: 800; }
+.of-tr h3 span { font-size: 13px; font-weight: 600; color: var(--mute); }
+.of-tr ul { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.of-tr li { font-size: 12.5px; line-height: 1.45; color: #cfc8be; }
+.of-tr-go { margin-top: auto; min-height: 44px; padding: 0 10px; border: 1px solid var(--o); background: transparent; color: var(--o); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: background .15s, color .15s; }
+.of-tr-go:hover { background: var(--o); color: #0d0c0a; }
+.of-tr-go:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.of-trainers .of-shots { margin-top: 14px; }
+.of-hcoupons em { flex-basis: 100%; }
+.of-hcoupons li:first-child { background: var(--paper); color: var(--paper-ink); }
+.of-hcoupons b { color: var(--o-deep); }
+
+/* PT 등록하면 헬스 회원권 지원 표 (어반) */
+.of-pttable { width: 100%; margin: 24px 0 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.of-pttable th, .of-pttable td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.of-pttable thead th { padding-top: 0; font-size: 13px; font-weight: 700; color: var(--mute); }
+.of-pttable tbody th { font-size: 22px; font-weight: 900; letter-spacing: -.04em; }
+.of-pttable td { text-align: right; }
+.of-pttable td b { font-size: 22px; font-weight: 900; color: var(--o); letter-spacing: -.04em; }
+.of-ptchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; }
+.of-ptchips li { padding: 8px 12px; border: 1px solid var(--o); color: #fff; font-size: 14px; font-weight: 700; }
+.of-ptpack .of-note { margin: 0 0 18px; }
+
+/* 밝은 사진일 때 위쪽(로고 자리)을 어둡게 */
+.of-hero--shade { background: linear-gradient(180deg, rgba(13,12,10,.78) 0%, rgba(13,12,10,.2) 22%, rgba(13,12,10,.35) 40%, rgba(13,12,10,.92) 62%, #0d0c0a 80%), var(--img) var(--pos, center 18%) / cover no-repeat; }
+.of-hero--shade .of-mark { filter: brightness(0) invert(1); }
+
+/* 트레이너 카드: 한 줄 소개 + 이런 분께 + 경력 (어반 11/25) */
+.of-tr-quote { margin: 4px 0 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: #fff; letter-spacing: -.03em; }
+.of-tr-more { grid-column: 1 / -1; display: grid; gap: 10px; padding: 14px; border-top: 1px solid var(--line); }
+.of-tr-for { margin: 0; font-size: 14px; line-height: 1.5; color: #e9e4dc; }
+.of-tr-for b { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 800; color: var(--o); }
+.of-tr-more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.of-tr-more li { font-size: 13px; line-height: 1.45; color: #bdb5aa; padding-left: 10px; position: relative; }
+.of-tr-more li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; background: var(--o); }
+.of-tr-more .of-tr-go { margin-top: 2px; width: 100%; }
+
+/* PT 판: 왜 어반 PT / 목표로 선생님 고르기 / 변화 사례 (11/26) */
+.of-whylist { display: grid; gap: 0; margin: 22px 0 0; padding: 0; list-style: none; }
+.of-whylist li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.of-whylist li > b { font-size: 22px; font-weight: 900; color: var(--o); letter-spacing: -.04em; }
+.of-whylist strong { display: block; font-size: 17px; font-weight: 800; }
+.of-whylist span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--mute); }
+.of-goals { margin: 22px 0 6px; }
+.of-goals-q { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #fff; }
+.of-goals ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.of-goals button[data-goal] { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); background: #16130f; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.of-goals button strong { font-size: 15px; font-weight: 800; }
+.of-goals button span { font-size: 12.5px; color: var(--o); font-weight: 700; }
+.of-goals button[aria-pressed="true"] { border-color: var(--o); background: rgba(236,102,42,.14); }
+.of-goals button:hover { border-color: var(--o); }
+.of-goals .of-goals-all { margin-top: 8px; min-height: 44px; border: 0; background: transparent; color: var(--mute); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
+.of-tr.of-tr--dim { display: none; }
+.of-cases { margin-top: 22px; }
+.of-cases h3 { font-size: 20px; font-weight: 900; margin-bottom: 10px; }
+.of-cases-empty { margin: 0; padding: 26px 16px; border: 1px dashed rgba(255,255,255,.3); color: var(--mute); font-size: 14px; text-align: center; }
+.of-cases .of-shot { aspect-ratio: auto; } .of-cases .of-shot img { height: auto; }
