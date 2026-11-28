@@ -103,7 +103,7 @@
         if (!CAN_ALERT) return Promise.resolve();
         return fetch(CONFIG.alertUrl, {
           method: 'POST', mode: 'no-cors', keepalive: true,
-          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').replace(/^https?:///, '').split('/')[0] })
+          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
         }).catch(function () {});
       }
 
