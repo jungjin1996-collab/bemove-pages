@@ -100,6 +100,13 @@ body{background:
  .note{min-height:150px;padding:20px 20px 22px;max-width:260px}.note .q{font-size:24px;line-height:28px}.note .by{font-size:14px;bottom:8px}.note:before{height:18px;width:70px;top:-9px}
  .slogan{margin-top:2px;padding-top:10px}.slogan .k{font-size:34px;letter-spacing:-1.2px}.slogan .e{font-size:11px;letter-spacing:5px;padding-bottom:4px}.slogan .e:before{width:28px;margin-right:10px}
 }
+/* phone inside a short Notion embed: clock + date + slogan only */
+@media(max-width:640px) and (max-height:560px){
+ .wx,.note{display:none}
+ .wrap{padding:14px 16px 14px;gap:10px}
+ .date{margin-top:10px}.greet{margin-top:2px}
+ .slogan{margin-top:4px;padding-top:10px;gap:4px}.slogan .k{font-size:30px}
+}
 @media(prefers-reduced-motion:reduce){.cell.flip span,.colon,.top .dot{animation:none}}
 </style></head><body>
 <div class="grid" aria-hidden="true"></div>
