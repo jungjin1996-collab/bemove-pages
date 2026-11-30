@@ -40,7 +40,8 @@
       referrer_host: document.referrer || ''
     };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) {
-      if (q.get(k)) out[k] = q.get(k);
+      // 메타가 {{campaign.id}} 같은 자리표시를 못 채운 링크(인스타 안에서 다시 연 링크)는 빈 값으로 둔다
+      if (q.get(k) && !/^{{/.test(q.get(k))) out[k] = q.get(k);
     });
     if (q.get('n_keyword') && !out.utm_term) out.utm_term = q.get('n_keyword');
     return out;
@@ -103,7 +104,7 @@
         if (!CAN_ALERT) return Promise.resolve();
         return fetch(CONFIG.alertUrl, {
           method: 'POST', mode: 'no-cors', keepalive: true,
-          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('trainer').map(function (t) { return '선생님: ' + t; }).concat(data.getAll('contact').map(function (c) { return '통화 편한 시간: ' + c; })).concat(data.getAll('interest'), data.getAll('history').map(function (h) { return '이전 이용: ' + h; }), data.getAll('perk').map(function (p) { return '받을 혜택: ' + p; })), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_campaign: tr.utm_campaign || '' })
+          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
         }).catch(function () {});
       }
 

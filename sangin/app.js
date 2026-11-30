@@ -40,7 +40,8 @@
       referrer_host: document.referrer || ''
     };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) {
-      if (q.get(k)) out[k] = q.get(k);
+      // 메타가 {{campaign.id}} 같은 자리표시를 못 채운 링크(인스타 안에서 다시 연 링크)는 빈 값으로 둔다
+      if (q.get(k) && !/^{{/.test(q.get(k))) out[k] = q.get(k);
     });
     if (q.get('n_keyword') && !out.utm_term) out.utm_term = q.get('n_keyword');
     return out;

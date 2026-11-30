@@ -40,7 +40,8 @@
       referrer_host: document.referrer || ''
     };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) {
-      if (q.get(k)) out[k] = q.get(k);
+      // 메타가 {{campaign.id}} 같은 자리표시를 못 채운 링크(인스타 안에서 다시 연 링크)는 빈 값으로 둔다
+      if (q.get(k) && !/^{{/.test(q.get(k))) out[k] = q.get(k);
     });
     if (q.get('n_keyword') && !out.utm_term) out.utm_term = q.get('n_keyword');
     return out;
@@ -52,8 +53,8 @@
   }
   track('view');
   // 메타 픽셀(지점별 site.json metaPixels). 머리의 기본 코드가 localhost 에서는 fbq 를 만들지 않으므로 여기서도 조용히 넘어간다.
-  function pixel(kind, name) {
-    try { if (typeof window.fbq === 'function') window.fbq(kind, name); } catch (e) {}
+  function pixel(kind, name, params) {
+    try { if (typeof window.fbq === 'function') { if (params) window.fbq(kind, name, params); else window.fbq(kind, name); } } catch (e) {}
   }
   // "시작" = 신청 창을 열거나, 입력칸을 처음 누르거나, (둘 다 없이) 바로 제출할 때 중 가장 먼저. 한 번만 셈
   var started = false;
@@ -103,7 +104,7 @@
         if (!CAN_ALERT) return Promise.resolve();
         return fetch(CONFIG.alertUrl, {
           method: 'POST', mode: 'no-cors', keepalive: true,
-          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest').concat(data.getAll('history').map(function (h) { return '이전 이용: ' + h; })), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_campaign: tr.utm_campaign || '' })
+          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
         }).catch(function () {});
       }
 
@@ -118,11 +119,13 @@
             name: name,
             phone: phone,
             request_type: form.dataset.request || (form.dataset.type === 'free_pt' ? '무료 체험 PT' : '상담 신청'),
-            trainer: form.dataset.trainer || '',
+            trainer: data.get('trainer') || form.dataset.trainer || '',
             interests: data.getAll('interest'),
             preferred_time: data.getAll('time'),
             visit_pref: data.getAll('visit'),
             history: data.getAll('history'),
+            perk: data.get('perk') || '',
+            contact: data.get('contact') || '',
             consent_privacy: '동의'
           },
           // Formula X 개별 응답 화면의 "유입"은 source_context.utm_source 를 읽는다
@@ -132,7 +135,7 @@
       }) : Promise.resolve('alert-only')).then(function (responseId) {
         if (!responseId) throw new Error('no_response_id');
         // 메타 픽셀 Lead: Formula X 저장이 성공했을 때만. 이름·번호 같은 개인정보는 보내지 않는다.
-        if (CONNECTED && responseId !== 'alert-only') pixel('track', 'Lead');
+        if (CONNECTED && responseId !== 'alert-only') pixel('track', 'Lead', CONFIG.slug ? { content_name: CONFIG.slug } : null);
         sendAlert();
         showDone(doneTitle, doneBody);
       }).catch(function () {
@@ -259,6 +262,15 @@
     };
     load(); setInterval(load, 30000);
   });
+
+  // 선착순 차수(1차 → 2차 → 3차…): 실제 신청 수 ÷ 차수 인원. 집계를 못 받으면 처음 글자(1차) 그대로
+  var rolls = document.querySelectorAll('[data-tier-roll]');
+  if (rolls.length && CONFIG.alertUrl && !LOCAL) {
+    fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent(CONFIG.branch)).then(function (r) { return r.json(); }).then(function (j) {
+      var taken = Number(j.taken) || 0;
+      rolls.forEach(function (el) { el.textContent = (Math.floor(taken / (Number(el.dataset.size) || 40)) + 1) + '차'; });
+    }).catch(function () {});
+  }
 
   // 오픈 D-day 표시 (오픈 전 사전등록 페이지)
   document.querySelectorAll('[data-dday]').forEach(function (el) {
