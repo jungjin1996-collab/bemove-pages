@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>오늘</title>
+<style>
+:root{--bg:#0d0c0a;--ink:#f3efe9;--mute:#9a938a;--acc:#EC662A;--gold:#F2BF5E}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Segoe UI",sans-serif;overflow:hidden}
+.wrap{height:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:28px 40px;box-sizing:border-box;gap:24px;
+ background:radial-gradient(900px 400px at 85% 50%, rgba(236,102,42,.14) 0, rgba(236,102,42,0) 70%), radial-gradient(1200px 600px at 20% 30%, #1b1815 0, #0d0c0a 70%)}
+.time{font-size:88px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.time small{font-size:30px;color:var(--mute);font-weight:600;margin-left:8px}
+.date{font-size:20px;color:var(--mute);margin-top:10px;font-weight:600}
+.greet{font-size:22px;margin-top:18px;font-weight:700;color:var(--gold)}
+.quote{border-left:3px solid var(--acc);padding:6px 0 6px 18px}
+.quote .k{font-size:26px;font-weight:800;line-height:1.35;word-break:keep-all}
+.quote .e{font-size:13px;color:var(--mute);letter-spacing:2px;margin-top:10px;font-weight:600}
+.mark{position:absolute;right:40px;bottom:22px;font-size:12px;color:#5c564f;letter-spacing:3px;font-weight:700}
+@media(max-width:700px){.wrap{grid-template-columns:1fr;padding:22px 20px;gap:14px}.time{font-size:60px}.quote .k{font-size:20px}}
+</style></head><body><div class="wrap">
+<div><div class="time" id="t">--:--<small id="s"></small></div><div class="date" id="d"></div><div class="greet" id="g"></div></div>
+<div class="quote"><div class="k" id="q"></div><div class="e">TURN VISION INTO REALITY · BE:MOVE GYM</div></div>
+<div class="mark">상상을 현실화하는 힘</div>
+</div>
+<script>
+const Q=[
+"오늘 할 일은 1번 하나뿐입니다. 그것만 끝내면 됩니다.",
+"큰 일은 작은 1번들이 쌓인 것입니다.",
+"고민은 비서에게, 결정은 한 줄이면 됩니다.",
+"어제 미룬 것부터. 5분짜리면 지금.",
+"순서대로 하면 느려 보여도 가장 빠릅니다.",
+"완벽한 결정보다 오늘의 결정.",
+"지점장도, 트레이너도, 대표님의 1번을 기다립니다.",
+"상상을 현실로 바꾸는 건 오늘 체크 하나입니다.",
+"끝 체크 한 번이 회의 한 시간보다 셉니다.",
+"급한 것 둘, 오늘 것 열. 그 다음은 내일의 나에게.",
+"잘하려 하지 말고, 먼저 하나를 끝내기.",
+"숫자는 비서가 봅니다. 대표님은 방향만.",
+"오늘도 하나씩. 그게 전부입니다.",
+"미루면 커지고, 하면 작아집니다."];
+const DAY=["일","월","화","수","목","금","토"];
+function pad(n){return String(n).padStart(2,"0")}
+function tick(){const n=new Date();document.getElementById("t").firstChild.nodeValue=pad(n.getHours())+":"+pad(n.getMinutes());document.getElementById("s").textContent=pad(n.getSeconds());
+ document.getElementById("d").textContent=n.getFullYear()+"년 "+(n.getMonth()+1)+"월 "+n.getDate()+"일 "+DAY[n.getDay()]+"요일";
+ const h=n.getHours();let g="좋은 아침입니다, 대표님. 1번부터 가볼까요.";if(h>=11&&h<14)g="점심 전후, 5분짜리 하나만 더.";else if(h>=14&&h<18)g="오후입니다. 오늘 것 중 남은 걸 하나씩.";else if(h>=18&&h<22)g="저녁입니다. 내일 1번만 정해 두고 쉬세요.";else if(h>=22||h<5)g="늦었습니다. 충전기 꽂고 덮개 열어 두고 주무세요.";
+ document.getElementById("g").textContent=g;
+ const dayIdx=Math.floor(n.getTime()/86400000);document.getElementById("q").textContent=Q[dayIdx%Q.length];}
+tick();setInterval(tick,1000);
+</script></body></html>
