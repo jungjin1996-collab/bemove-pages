@@ -18,6 +18,9 @@ fbq("init","4384406568547909");
 fbq("track","PageView");
 }
 </script>
+<link rel="preload" as="image" href="./assets/yaeum/r-hero-m.jpg" fetchpriority="high" media="(max-width: 759px)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%3A%2F%2B%25%C2%B7-%20">
 <link rel="stylesheet" href="./event.css">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d0c0a">
@@ -25,52 +28,56 @@ fbq("track","PageView");
 <body class="pv ev" id="top">
 <header class="bh">
   <a class="bh-mark" href="#top" aria-label="BE:MOVE GYM 야음점"><img src="./assets/brand/wordmark.png" alt="BE:MOVE GYM" width="97" height="44"></a>
-  <p class="bh-place">야음동 헬스장 · 24시간</p>
+  <p class="bh-place">야음점</p>
   
 </header>
 <main>
-  <section class="ev-hero" style="--img:url(./assets/yaeum/p-machine.jpg);--pos:center 40%" data-enter>
+  <section class="ev-hero" style="--img:url(./assets/yaeum/r-hero-m.jpg);--img-l:url(./assets/yaeum/r-hero.jpg);--pos:center 30%" data-enter>
     <div class="ev-hero-in">
-      <p class="ev-tag">12월 4일 RENEWAL OPEN</p>
-      <h1><span>12월에 오면</span><span>12월은</span><span class="o">무료</span></h1>
-      <p class="ev-lead">야음동 헬스장 비무브짐. 둘이 오면 둘 다 20% 할인. 혼자 와도 같이 등록할 사람을 저희가 찾아 연결해 드려요.</p>
+      <p class="ev-branch">비무브짐 야음</p>
+      <h1><span>12월에 오면</span><span class="o">12월은 무료</span></h1>
+      <p class="ev-open" lang="en">2026.12.04 RENEWAL OPEN</p>
       <p class="ev-seat"><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span><i>·</i>12월 31일까지</p>
-      <button class="ev-cta" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button>
-      <p class="ev-fine">결제 없이 30초. 와서 보고 마음에 들 때만 등록하세요.</p>
+      <p class="ev-fine">결제 없이 30초 · 와서 보고 마음에 들 때만 등록</p>
     </div>
+    <p class="ev-render-note">완공 예상 렌더링</p>
   </section>
+
+  <nav class="ev-tabs" aria-label="이 페이지">
+    <a href="#offers" aria-current="true">혜택</a><a href="#match">혼자도 20%</a><a href="#tour">미리보기</a><a href="#plans">회원권</a><a href="#zones">시설</a><a href="#info">위치</a>
+  </nav>
 
   <section class="ev-sec ev-offers" id="offers">
-    <p class="ev-eyebrow">12월 리뉴얼 오픈 이벤트</p>
-    <h2>지금 등록하면, 세 가지</h2>
-    <ol class="ev-offer-list">
-      <li class="ev-offer ev-offer--lead">
-        <p class="ev-offer-k">12월에 등록하면</p>
-        <p class="ev-offer-v">12월 무료</p>
-        <p class="ev-offer-s">회원권은 1월 1일부터 시작해요. 등록한 날부터 12월 31일까지는 그냥 다니세요.</p>
-      </li>
-      <li class="ev-offer">
-        <p class="ev-offer-k">둘이 같이 등록하면</p>
-        <p class="ev-offer-v"><span class="ev-num" data-count="20">20</span>% 할인</p>
-        <p class="ev-offer-s">가족·친구·연인과 같이 등록하면 둘 다 정가에서 20% 할인해요.</p>
-      </li>
-      <li class="ev-offer">
-        <p class="ev-offer-k">혼자 와도</p>
-        <p class="ev-offer-v">20% 할인</p>
-        <p class="ev-offer-s">같이 등록할 사람을 저희가 찾아 연결해 드려요. 둘 다 20% 할인이에요.</p>
-      </li>
+    <h2 class="ev-rv"><span>야음동에 없던</span><span>12월 오픈 혜택</span></h2>
+    <p class="ev-body">12월 4일 리뉴얼 오픈 기념, 12월에 등록하는 분께 드려요.</p>
+    <ol class="ev-tiles">
+      <li class="ev-tile ev-rv" style="--d:0ms"><b lang="en">FREE</b><span>12월 한 달 무료</span></li>
+      <li class="ev-tile ev-rv" style="--d:70ms"><b lang="en">DUO</b><span>둘 다 20%</span></li>
+      <li class="ev-tile ev-rv" style="--d:140ms"><b lang="en">SOLO</b><span>혼자 와도 20%</span></li>
     </ol>
-    <button class="ev-cta" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button>
   </section>
 
-  <section class="ev-sec ev-match" id="match">
-    <p class="ev-eyebrow">혼자 와도 20%</p>
-    <h2><span>혼자 와도,</span><span>둘이 등록한 걸로</span></h2>
-    <p class="ev-body">같이 올 사람이 없어도 괜찮아요. 혼자 신청한 다른 분과 저희가 연결해서, 둘이 함께 등록한 것으로 처리해 드려요.</p>
+  <section class="ev-sec ev-chap" aria-label="12월에 등록하면, 12월은 그냥 다니세요">
+    <p class="ev-word"><b lang="en">FREE</b><i>12월 한정</i></p>
+    <h3 class="ev-rv"><span>12월에 등록하면,</span><span>12월은 그냥 다니세요</span></h3>
+    <p class="ev-body">회원권은 1월 1일부터 시작해요. 등록한 날부터 12월 31일까지는 무료예요.</p>
+    <figure class="ev-photo"><img src="./assets/yaeum/r-cardio.jpg" alt="리뉴얼 후 유산소 존 렌더링" loading="lazy" width="1200" height="900"><figcaption>리뉴얼 후 유산소 존 · 완공 예상 렌더링</figcaption></figure>
+  </section>
+  <section class="ev-sec ev-chap" aria-label="둘이 오면 둘 다 20% 할인">
+    <p class="ev-word"><b lang="en">DUO</b><i>함께 등록</i></p>
+    <h3 class="ev-rv"><span>둘이 오면</span><span>둘 다 20% 할인</span></h3>
+    <p class="ev-body">가족·친구·연인, 누구든 둘이 같이 등록하면 둘 다 정가 기준으로 할인돼요.</p>
+    <figure class="ev-photo"><img src="./assets/yaeum/p-free.jpg" alt="야음점 프리웨이트 존" loading="lazy" width="1200" height="900"><figcaption>지금 야음점 프리웨이트 존</figcaption></figure>
+  </section>
+
+  <section class="ev-sec ev-chap ev-match" id="match">
+    <p class="ev-word"><b lang="en">SOLO</b><i>NEW</i></p>
+    <h3 class="ev-rv"><span>혼자 와도,</span><span>20% 그대로</span></h3>
+    <p class="ev-body">같이 올 사람이 없어도 괜찮아요. 혼자 신청한 다른 분과 저희가 꼭 연결해서, 둘이 함께 등록한 것으로 처리해 드려요.</p>
     <ol class="ev-steps">
-        <li><b>01</b><div><strong>혼자 신청</strong><span>이름과 번호만 남기세요. 30초면 돼요.</span></div></li>
-        <li><b>02</b><div><strong>저희가 연결</strong><span>혼자 신청한 다른 분과 꼭 맞춰 드려요. 혼자 오셔도 20% 그대로예요.</span></div></li>
-        <li><b>03</b><div><strong>둘 다 20%로 등록</strong><span>둘이 함께 등록한 것으로 처리해서 정가에서 20% 할인해요.</span></div></li>
+        <li class="ev-rv" style="--d:0ms"><b>01</b><div><strong>혼자 신청</strong><span>이름과 번호만 남기세요. 30초면 돼요.</span></div></li>
+        <li class="ev-rv" style="--d:80ms"><b>02</b><div><strong>저희가 연결</strong><span>혼자 신청한 다른 분과 꼭 맞춰 드려요.</span></div></li>
+        <li class="ev-rv" style="--d:160ms"><b>03</b><div><strong>둘 다 20%로 등록</strong><span>둘이 함께 등록한 것으로 처리해서 정가에서 20% 할인해요.</span></div></li>
     </ol>
     <div class="ev-pick">
       <button class="ev-pick-b" type="button" data-sheet="apply-sheet" data-perk="혼자"><strong>혼자예요</strong><span>같이 등록할 사람을 연결해 주세요</span></button>
@@ -78,52 +85,117 @@ fbq("track","PageView");
     </div>
   </section>
 
-  <section class="ev-sec ev-place" id="place">
-    <p class="ev-big"><span>400평대.</span><span>24시간.</span></p>
-    <h2>지금 야음점, 실제 모습이에요</h2>
-    <div class="ev-shots">
-      <figure class="ev-shot ev-shot--0"><img src="./assets/yaeum/p-weight.jpg" alt="야음점 웨이트 존" loading="lazy" width="900" height="900"></figure>
-      <figure class="ev-shot ev-shot--1"><img src="./assets/yaeum/p-free.jpg" alt="프리웨이트 존" loading="lazy" width="900" height="900"></figure>
-      <figure class="ev-shot ev-shot--2"><img src="./assets/yaeum/p-plate.jpg" alt="플레이트 머신" loading="lazy" width="900" height="900"></figure>
-      <figure class="ev-shot ev-shot--3"><img src="./assets/yaeum/p-cardio.jpg" alt="유산소 존" loading="lazy" width="900" height="900"></figure>
-      <figure class="ev-shot ev-shot--4"><img src="./assets/yaeum/p-park-tower.jpg" alt="바로 옆 주차타워" loading="lazy" width="900" height="900"></figure>
+  <section class="ev-sec ev-tour" id="tour">
+    <p class="ev-eyebrow" lang="en">CENTER TOUR</p>
+    <h2 class="ev-rv">야음점 미리보기</h2>
+    <div class="ev-slider">
+      <div class="ev-track" tabindex="0" aria-label="야음점 사진, 옆으로 넘기기">
+        <figure class="ev-slide" id="tour-0"><img src="./assets/yaeum/p-weight.jpg" alt="지금 야음점 웨이트 존" loading="lazy" width="1200" height="900"><figcaption>지금 모습</figcaption></figure>
+        <figure class="ev-slide" id="tour-1"><img src="./assets/yaeum/r-cardio-wall.jpg" alt="리뉴얼 후 유산소 존 렌더링" loading="lazy" width="1200" height="900"><figcaption>완공 예상</figcaption></figure>
+        <figure class="ev-slide" id="tour-2"><img src="./assets/yaeum/p-plate.jpg" alt="플레이트 머신" loading="lazy" width="1200" height="900"><figcaption>지금 모습</figcaption></figure>
+        <figure class="ev-slide" id="tour-3"><img src="./assets/yaeum/r-gx.jpg" alt="리뉴얼 후 GX룸 렌더링" loading="lazy" width="1200" height="900"><figcaption>완공 예상</figcaption></figure>
+        <figure class="ev-slide" id="tour-4"><img src="./assets/yaeum/p-machine.jpg" alt="머신 존" loading="lazy" width="1200" height="900"><figcaption>지금 모습</figcaption></figure>
+        <figure class="ev-slide" id="tour-5"><img src="./assets/yaeum/r-reception.jpg" alt="리뉴얼 후 안내 데스크 렌더링" loading="lazy" width="1200" height="900"><figcaption>완공 예상</figcaption></figure>
+        <figure class="ev-slide" id="tour-6"><img src="./assets/yaeum/p-cardio.jpg" alt="지금 유산소 존" loading="lazy" width="1200" height="900"><figcaption>지금 모습</figcaption></figure>
+        <figure class="ev-slide" id="tour-7"><img src="./assets/yaeum/r-pt-room.jpg" alt="리뉴얼 후 PT룸 렌더링" loading="lazy" width="1200" height="900"><figcaption>완공 예상</figcaption></figure>
+      </div>
+      <button class="ev-arrow ev-arrow--prev" type="button" aria-label="이전 사진">‹</button>
+      <button class="ev-arrow ev-arrow--next" type="button" aria-label="다음 사진">›</button>
     </div>
-    <ul class="ev-facts"><li><b>새 머신</b><span>노틸러스 니트로 · 메가매스</span></li><li><b>주차 편해요</b><span>건물 앞 · 옆 주차타워</span></li><li><b>3년째</b><span>야음동에서 운영 중</span></li><li><b>구경 먼저</b><span>등록은 마음에 들 때만</span></li></ul>
+    <div class="ev-thumbs"><button type="button" data-go="0" aria-label="1번째 사진" aria-current="true"><img src="./assets/yaeum/p-weight.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="1" aria-label="2번째 사진"><img src="./assets/yaeum/r-cardio-wall.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="2" aria-label="3번째 사진"><img src="./assets/yaeum/p-plate.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="3" aria-label="4번째 사진"><img src="./assets/yaeum/r-gx.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="4" aria-label="5번째 사진"><img src="./assets/yaeum/p-machine.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="5" aria-label="6번째 사진"><img src="./assets/yaeum/r-reception.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="6" aria-label="7번째 사진"><img src="./assets/yaeum/p-cardio.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="7" aria-label="8번째 사진"><img src="./assets/yaeum/r-pt-room.jpg" alt="" loading="lazy" width="120" height="90"></button></div>
   </section>
 
   <section class="ev-sec ev-plans" id="plans">
-    <p class="ev-eyebrow">회원권</p>
-    <h2>세 가지 중에 고르세요</h2>
+    <p class="ev-eyebrow" lang="en">MEMBERSHIP</p>
+    <h2 class="ev-rv">회원권</h2>
+    <p class="ev-body">세 가지 중에 고르세요. 12월 등록이면 셋 다 12월은 무료예요.</p>
     <ul class="ev-plan-list">
-      <li><strong>GX + 유산소</strong><span>요가 · 줌바 · 필라테스 + 유산소존</span></li>
-      <li><strong>헬스 + 유산소</strong><span>웨이트 존 + 유산소존</span></li>
-      <li><strong>올패스</strong><span>GX + 헬스 전부</span></li>
+      <li class="ev-plan ev-rv">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>GX + 유산소</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>요가 · 줌바 · 필라테스</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
+      </li>
+      <li class="ev-plan ev-rv">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>헬스 + 유산소</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>웨이트 존 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
+      </li>
+      <li class="ev-plan ev-rv">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>올패스</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>GX + 헬스 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
+      </li>
     </ul>
-    <p class="ev-note">가격은 상담 때 안내드려요. 12월 등록이면 셋 다 12월은 무료예요.</p>
+  </section>
+
+  <div class="ev-marquee" aria-hidden="true"><p lang="en"><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·</span><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·</span></p></div>
+
+  <section class="ev-sec ev-zones" id="zones">
+    <h2 class="ev-big ev-rv"><span>한 번 더</span><span>오고 싶은</span><span>400평대</span></h2>
+    
+    <div class="ev-zone">
+      <p class="ev-zone-n" lang="en">1 / WEIGHT</p>
+      <h3 class="ev-rv"><span>넓은 웨이트 존,</span><span>새 머신 입고</span></h3>
+      <div class="ev-rail" role="list">
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-weight.jpg" alt="웨이트 존" loading="lazy" width="720" height="900"><figcaption><i lang="en">WEIGHT ZONE</i><b>400평대, 기다리지 않는 자리</b></figcaption></figure>
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-free.jpg" alt="프리웨이트 존" loading="lazy" width="720" height="900"><figcaption><i lang="en">FREE WEIGHT</i><b>노틸러스 니트로 · 메가매스 입고</b></figcaption></figure>
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-plate.jpg" alt="플레이트 머신" loading="lazy" width="720" height="900"><figcaption><i lang="en">PLATE-LOADED</i><b>부위별 플레이트 머신</b></figcaption></figure>
+      </div>
+    </div>
+    <div class="ev-zone">
+      <p class="ev-zone-n" lang="en">2 / CARDIO</p>
+      <h3 class="ev-rv"><span>새벽에도 밤에도,</span><span>24시간</span></h3>
+      <div class="ev-rail" role="list">
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-cardio.jpg" alt="유산소 존" loading="lazy" width="720" height="900"><figcaption><i lang="en">CARDIO ZONE</i><b>24시간 언제든 뛰어요</b></figcaption></figure>
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/r-cardio-front.jpg" alt="리뉴얼 후 유산소 존 렌더링" loading="lazy" width="720" height="900"><figcaption><i lang="en">완공 예상</i><b>리뉴얼 후 유산소 존</b></figcaption></figure>
+      </div>
+    </div>
+    <div class="ev-zone">
+      <p class="ev-zone-n" lang="en">3 / PARKING</p>
+      <h3 class="ev-rv"><span>차 가지고 와도</span><span>편해요</span></h3>
+      <div class="ev-rail" role="list">
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-park-tower.jpg" alt="바로 옆 주차타워" loading="lazy" width="720" height="900"><figcaption><i lang="en">PARKING</i><b>바로 옆 주차타워</b></figcaption></figure>
+        <figure class="ev-card" role="listitem"><img src="./assets/yaeum/p-building.jpg" alt="건물 입구" loading="lazy" width="720" height="900"><figcaption><i lang="en">ENTRANCE</i><b>건물 앞 주차장</b></figcaption></figure>
+      </div>
+    </div>
   </section>
 
   <section class="ev-sec ev-changes" id="changes">
-    <p class="ev-eyebrow">야음점 트레이너</p>
-    <h2>여기서 바뀐 몸</h2>
-    <div class="ev-change-row">
-      <figure class="ev-change"><img src="./assets/yaeum/t-kim-1.jpg" alt="김서근 트레이너 회원 변화" loading="lazy" width="720" height="900"><figcaption><b>김서근</b> 트레이너</figcaption></figure>
-      <figure class="ev-change"><img src="./assets/yaeum/t-park-1.jpg" alt="박준수 트레이너 회원 변화" loading="lazy" width="720" height="900"><figcaption><b>박준수</b> 트레이너</figcaption></figure>
-      <figure class="ev-change"><img src="./assets/yaeum/t-han-1.jpg" alt="박한영 트레이너 회원 변화" loading="lazy" width="720" height="900"><figcaption><b>박한영</b> 트레이너</figcaption></figure>
+    <p class="ev-eyebrow" lang="en">TRAINER</p>
+    <h2 class="ev-rv">야음점에서 바뀐 몸</h2>
+    <div class="ev-rail ev-rail--wide">
+        <figure class="ev-change"><img src="./assets/yaeum/t-kim-1.jpg" alt="김서근 트레이너 회원 변화" loading="lazy" width="978" height="900"><figcaption><b>김서근</b> 트레이너</figcaption></figure>
+        <figure class="ev-change"><img src="./assets/yaeum/t-park-1.jpg" alt="박준수 트레이너 회원 변화" loading="lazy" width="978" height="900"><figcaption><b>박준수</b> 트레이너</figcaption></figure>
+        <figure class="ev-change"><img src="./assets/yaeum/t-han-1.jpg" alt="박한영 트레이너 회원 변화" loading="lazy" width="978" height="900"><figcaption><b>박한영</b> 트레이너</figcaption></figure>
     </div>
     <p class="ev-note">야음점 트레이너와 함께한 실제 회원 사진이에요. PT는 회원권과 별도예요.</p>
   </section>
 
+  <section class="ev-sec ev-info" id="info">
+    <p class="ev-eyebrow" lang="en">CENTER INFO</p>
+    <h2 class="ev-rv">비무브짐 야음점</h2>
+    <ul class="ev-info-list"><li>울산 남구 수암로128번길</li><li>24시간 운영</li><li>건물 앞 주차장 · 바로 옆 주차타워</li></ul>
+    <a class="ev-map" href="https://map.naver.com/p/search/%EB%B9%84%EB%AC%B4%EB%B8%8C%EC%A7%90%20%EC%95%BC%EC%9D%8C%EC%A0%90" target="_blank" rel="noopener">네이버 지도로 길찾기 <span aria-hidden="true">→</span></a>
+  </section>
+
   <section class="ev-sec ev-faq" id="faq">
+    <p class="ev-eyebrow" lang="en">FAQ</p>
     <h2>자주 묻는 질문</h2>
     <div class="ev-faq-list">
-      <details><summary>신청하면 결제되나요?</summary><p>아니요. 돈은 한 푼도 안 나가요. 혜택만 받아 두고, 와서 보고 마음에 들 때만 등록하세요.</p></details>
-      <details><summary>12월 한 달 무료는 누가 받나요?</summary><p>12월에 등록하는 분은 혼자 와도, 둘이 와도 모두 받아요. 회원권은 1월 1일부터 시작되고, 등록한 날부터 12월 31일까지는 무료로 다녀요.</p></details>
-      <details><summary>선착순 30명이 다 차면요?</summary><p>실제 신청 순서대로 30명까지 받아요. 다 차면 마감으로 표시되고, 12월 31일이 지나면 이벤트가 끝나요.</p></details>
-      <details><summary>혼자 오면 어떻게 20%를 받아요?</summary><p>혼자 신청한 다른 분과 저희가 꼭 연결해서, 둘이 함께 등록한 것으로 처리해 드려요. 혼자 오셔도 20% 그대로예요. 같이 올 친구가 있으면 소개해서 함께 오세요.</p></details>
-      <details><summary>둘이 등록하면 얼마나 싸요?</summary><p>둘이 함께 등록하면 둘 다 정가에서 20% 할인해요. 기간별 가격은 상담 때 안내드려요.</p></details>
-      <details><summary>회원권은 어떤 게 있어요?</summary><p>GX+유산소(요가·줌바·필라테스+유산소존), 헬스+유산소, 올패스(GX+헬스) 세 가지예요. 가격은 상담 때 안내드려요.</p></details>
-      <details><summary>언제 문을 여나요?</summary><p>12월 4일(금)에 리뉴얼 오픈해요. 오픈 뒤에는 24시간 운영해요.</p></details>
-      <details><summary>주차는 어디에 하나요?</summary><p>건물 앞 주차장과 바로 옆 주차타워를 쓰실 수 있어요.</p></details>
+      <details><summary><b>Q1.</b> 신청하면 결제되나요?</summary><p>아니요. 돈은 한 푼도 안 나가요. 혜택만 받아 두고, 와서 보고 마음에 들 때만 등록하세요.</p></details>
+      <details><summary><b>Q2.</b> 12월 한 달 무료는 누가 받나요?</summary><p>12월에 등록하는 분은 혼자 와도, 둘이 와도 모두 받아요. 회원권은 1월 1일부터 시작되고, 등록한 날부터 12월 31일까지는 무료로 다녀요.</p></details>
+      <details><summary><b>Q3.</b> 선착순 30명이 다 차면요?</summary><p>실제 신청 순서대로 30명까지 받아요. 다 차면 마감으로 표시되고, 12월 31일이 지나면 이벤트가 끝나요.</p></details>
+      <details><summary><b>Q4.</b> 혼자 오면 어떻게 20%를 받아요?</summary><p>혼자 신청한 다른 분과 저희가 꼭 연결해서, 둘이 함께 등록한 것으로 처리해 드려요. 혼자 오셔도 20% 그대로예요. 같이 올 친구가 있으면 소개해서 함께 오세요.</p></details>
+      <details><summary><b>Q5.</b> 둘이 등록하면 얼마나 싸요?</summary><p>둘이 함께 등록하면 둘 다 정가에서 20% 할인해요. 기간별 가격은 상담 때 안내드려요.</p></details>
+      <details><summary><b>Q6.</b> 회원권은 어떤 게 있어요?</summary><p>GX+유산소(요가·줌바·필라테스+유산소존), 헬스+유산소, 올패스(GX+헬스) 세 가지예요. 가격은 상담 때 안내드려요.</p></details>
+      <details><summary><b>Q7.</b> 언제 문을 여나요?</summary><p>12월 4일(금)에 리뉴얼 오픈해요. 오픈 뒤에는 24시간 운영해요.</p></details>
+      <details><summary><b>Q8.</b> 주차는 어디에 하나요?</summary><p>건물 앞 주차장과 바로 옆 주차타워를 쓰실 수 있어요.</p></details>
     </div>
   </section>
 
@@ -131,7 +203,6 @@ fbq("track","PageView");
     <p class="ev-eyebrow">12월 리뉴얼 오픈 이벤트</p>
     <p class="ev-close-big"><span>12월 31일까지</span></p>
     <p class="ev-seat ev-seat--center"><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span></p>
-    <button class="ev-cta" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button>
   </section>
 </main>
 <footer class="bf">
@@ -142,10 +213,7 @@ fbq("track","PageView");
   <p><a href="privacy/">개인정보처리방침</a></p>
 </footer>
 
-<nav class="ev-bar" aria-label="빠른 신청">
-  <p class="ev-bar-seat"><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span></p>
-  <button class="ev-bar-go" type="button" data-sheet="apply-sheet">혜택 받아두기</button>
-</nav>
+<div class="ev-float"><button class="ev-float-go" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button></div>
 
 <dialog class="sheet pv-sheet of-sheet ev-sheet" id="apply-sheet" aria-label="오픈 혜택 받아두기">
   <button class="sheet-close" type="button" aria-label="닫기">닫기</button>
@@ -158,8 +226,6 @@ fbq("track","PageView");
         <label for="ev-phone">휴대폰 번호</label><input id="ev-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
       </div>
       <fieldset class="po-opt pv-visit"><legend>몇 명이서 오세요? (선택)</legend><div class="chips"><label><input type="radio" name="perk" value="혼자"><span>혼자예요</span></label><label><input type="radio" name="perk" value="둘이"><span>둘이예요</span></label></div></fieldset>
-      
-      
       <fieldset class="po-opt pv-visit"><legend>통화 편한 시간 (선택)</legend><div class="chips"><label><input type="radio" name="contact" value="오전"><span>오전</span></label><label><input type="radio" name="contact" value="오후"><span>오후</span></label><label><input type="radio" name="contact" value="저녁 (~20시)"><span>저녁 (~20시)</span></label></div></fieldset>
       <label class="consent"><input type="checkbox" name="consent_privacy" required><span>[필수] 개인정보 수집·이용 동의 (이름, 휴대폰 번호 / 혜택 안내 / 마지막 상담일로부터 3년 보관) <a href="privacy/">전문 보기</a></span></label>
       <label class="consent"><input type="checkbox" name="consent_marketing"><span>[선택] 이벤트·혜택 문자 수신 동의</span></label>
