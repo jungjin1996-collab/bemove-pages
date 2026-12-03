@@ -273,6 +273,18 @@
   }
 
   // 이벤트별 남은 자리 (구영 3주년 2차처럼 차수마다 자리 수가 다를 때). 실제 신청 수로만 줄어듦: ?count=promo_<이벤트>
+  var seats = document.querySelectorAll('[data-seats]'), rolls2 = document.querySelectorAll('[data-seats-roll]');
+  // 차수가 넘어가는 선착순(야음 12월처럼 30명씩): "N차 선착순 30명 · 남은 M자리"
+  if (rolls2.length && CONFIG.alertUrl && CONFIG.promo && !LOCAL) {
+    fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent('promo_' + CONFIG.promo)).then(function (r) { return r.json(); }).then(function (j) {
+      var taken = Number(j.taken) || 0;
+      rolls2.forEach(function (el) {
+        var cap = Number(el.dataset.cap) || 30;
+        if (el.hasAttribute('data-noround')) { var left = Math.max(0, cap - taken); el.textContent = '선착순 ' + cap + '명 · ' + (left ? '남은 ' + left + '자리' : '마감'); return; }
+        el.textContent = (Math.floor(taken / cap) + 1) + '차 선착순 ' + cap + '명 · 남은 ' + (cap - taken % cap) + '자리';
+      });
+    }).catch(function () {});
+  }
   var seats = document.querySelectorAll('[data-seats]');
   if (seats.length && CONFIG.alertUrl && CONFIG.promo && !LOCAL) {
     fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent('promo_' + CONFIG.promo)).then(function (r) { return r.json(); }).then(function (j) {
