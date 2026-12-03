@@ -104,7 +104,7 @@
         if (!CAN_ALERT) return Promise.resolve();
         return fetch(CONFIG.alertUrl, {
           method: 'POST', mode: 'no-cors', keepalive: true,
-          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
+          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', promo: CONFIG.promo || '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
         }).catch(function () {});
       }
 
@@ -214,6 +214,9 @@
   function tickTimers() {
     timers.forEach(function (el) {
       var left = Math.max(0, Math.floor((new Date(el.dataset.countdown) - new Date()) / 1000));
+      // 이벤트형(야음 12월~): 마감이 지나면 "마감까지 마감" 대신 정해 둔 문장으로 통째로 바꿈
+      var box = left === 0 && el.closest && el.closest('[data-cd-box]');
+      if (box && box.dataset.ended) { box.textContent = box.dataset.ended; box.classList.add('is-ended'); return; }
       var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
       // 숫자마다 고정 폭 칸에 넣어서 1초마다 글자가 흔들리지 않게 한다
       var dg = function (v) { return String(v).split('').map(function (c) { return '<span class="dg">' + c + '</span>'; }).join(''); };
@@ -269,6 +272,31 @@
     fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent(CONFIG.branch)).then(function (r) { return r.json(); }).then(function (j) {
       var taken = Number(j.taken) || 0;
       rolls.forEach(function (el) { el.textContent = (Math.floor(taken / (Number(el.dataset.size) || 40)) + 1) + '차'; });
+    }).catch(function () {});
+  }
+
+  // 이벤트별 남은 자리 (구영 3주년 2차처럼 차수마다 자리 수가 다를 때). 실제 신청 수로만 줄어듦: ?count=promo_<이벤트>
+  var seats = document.querySelectorAll('[data-seats]'), rolls2 = document.querySelectorAll('[data-seats-roll]');
+  // 차수가 넘어가는 선착순(야음 12월처럼 30명씩): "N차 선착순 30명 · 남은 M자리"
+  if (rolls2.length && CONFIG.alertUrl && CONFIG.promo && !LOCAL) {
+    fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent('promo_' + CONFIG.promo)).then(function (r) { return r.json(); }).then(function (j) {
+      var taken = Number(j.taken) || 0;
+      rolls2.forEach(function (el) {
+        var cap = Number(el.dataset.cap) || 30;
+        if (el.hasAttribute('data-noround')) { var left = Math.max(0, cap - taken); el.textContent = '선착순 ' + cap + '명 · ' + (left ? '남은 ' + left + '자리' : '마감'); return; }
+        el.textContent = (Math.floor(taken / cap) + 1) + '차 선착순 ' + cap + '명 · 남은 ' + (cap - taken % cap) + '자리';
+      });
+    }).catch(function () {});
+  }
+  var seats = document.querySelectorAll('[data-seats]');
+  if (seats.length && CONFIG.alertUrl && CONFIG.promo && !LOCAL) {
+    fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent('promo_' + CONFIG.promo)).then(function (r) { return r.json(); }).then(function (j) {
+      var taken = Number(j.taken) || 0;
+      seats.forEach(function (el) {
+        var left = Math.max(0, Number(el.dataset.cap) - Math.max(0, taken - Number(el.dataset.from)));
+        el.textContent = left > 0 ? left + '자리' : '마감';
+        if (!left) el.classList.add('is-full');
+      });
     }).catch(function () {});
   }
 

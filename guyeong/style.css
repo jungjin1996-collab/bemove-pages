@@ -606,7 +606,7 @@ footer a { display: inline-block; padding: 12px 0; }
 /* 야음 v5 시안 (11-22): 첫 화면 안에 혜택·가격·버튼 */
 .pv-hero--short { aspect-ratio: 16 / 11; max-height: 34vh; padding-bottom: 12px; }
 .pv-hero--short h1 { font-size: 0.82em; }
-.pv-quick { padding: 18px 16px 22px; background: #0d0c0a; border-bottom: 1px solid #262626; text-align: center; }
+.pv-quick { margin-top: 0; padding: 18px 16px 22px; background: #0d0c0a; border-bottom: 1px solid #262626; text-align: center; }
 .pv-qk-label { margin: 0; font-size: 15px; font-weight: 900; color: #EC662A; }
 .pv-qk-price { margin: 6px 0 0; display: flex; justify-content: center; align-items: baseline; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .pv-qk-price span { font-size: 15px; font-weight: 700; color: #e9e4dc; }
