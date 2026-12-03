@@ -214,6 +214,9 @@
   function tickTimers() {
     timers.forEach(function (el) {
       var left = Math.max(0, Math.floor((new Date(el.dataset.countdown) - new Date()) / 1000));
+      // 이벤트형(야음 12월~): 마감이 지나면 "마감까지 마감" 대신 정해 둔 문장으로 통째로 바꿈
+      var box = left === 0 && el.closest && el.closest('[data-cd-box]');
+      if (box && box.dataset.ended) { box.textContent = box.dataset.ended; box.classList.add('is-ended'); return; }
       var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
       // 숫자마다 고정 폭 칸에 넣어서 1초마다 글자가 흔들리지 않게 한다
       var dg = function (v) { return String(v).split('').map(function (c) { return '<span class="dg">' + c + '</span>'; }).join(''); };

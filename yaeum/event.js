@@ -71,6 +71,14 @@
     track.addEventListener('scroll', function () { clearTimeout(track._t); track._t = setTimeout(mark, 80); }, { passive: true });
   }
 
+  // 회원권 카드 버튼을 누르면 신청 창에 그 회원권이 미리 골라져 있음 (저장 값: interest 칸)
+  $$('[data-sheet][data-plan]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = document.querySelector('#apply-sheet input[name=interest][value="' + b.getAttribute('data-plan') + '"]');
+      if (r) r.checked = true;
+    });
+  });
+
   // "혼자예요 / 둘이예요"를 누르면 신청 창에서 미리 골라져 있음
   $$('[data-sheet][data-perk]').forEach(function (b) {
     b.addEventListener('click', function () {

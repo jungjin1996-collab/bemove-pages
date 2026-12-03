@@ -43,8 +43,12 @@ fbq("track","PageView");
     <p class="ev-render-note">완공 예상 렌더링</p>
   </section>
 
+  <section class="ev-clock" aria-label="혜택 마감까지 남은 시간" data-cd-box data-ended="12월 혜택은 마감됐어요">
+    <p class="ev-clock-l">12월 혜택 마감까지</p>
+    <p class="ev-clock-t pv-t" data-countdown="2026-12-31T23:59:59+09:00">--일 --:--:--</p>
+  </section>
   <nav class="ev-tabs" aria-label="이 페이지">
-    <a href="#offers" aria-current="true">혜택</a><a href="#match">혼자도 20%</a><a href="#tour">미리보기</a><a href="#plans">회원권</a><a href="#zones">시설</a><a href="#info">위치</a>
+    <a href="#offers" aria-current="true">혜택</a><a href="#plans">회원권</a><a href="#match">혼자도 20%</a><a href="#tour">미리보기</a><a href="#zones">시설</a><a href="#info">위치</a>
   </nav>
 
   <section class="ev-sec ev-offers" id="offers">
@@ -55,6 +59,35 @@ fbq("track","PageView");
       <li class="ev-tile ev-rv" style="--d:70ms"><b lang="en">DUO</b><span>둘 다 20%</span></li>
       <li class="ev-tile ev-rv" style="--d:140ms"><b lang="en">SOLO</b><span>혼자 와도 20%</span></li>
     </ol>
+  </section>
+
+  <section class="ev-sec ev-plans" id="plans">
+    <p class="ev-eyebrow" lang="en">MEMBERSHIP</p>
+    <h2 class="ev-rv">회원권 고르고 혜택 받아두기</h2>
+    <p class="ev-body">마음에 드는 회원권을 누르면 그 회원권으로 바로 받아둬요. 셋 다 12월은 무료예요.</p>
+    <ul class="ev-plan-list">
+      <li class="ev-plan ev-rv" style="--d:0ms">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>GX + 유산소</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>요가 · 줌바 · 필라테스</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet" data-plan="GX + 유산소 회원권">이 회원권으로 혜택 받아두기</button>
+      </li>
+      <li class="ev-plan ev-rv" style="--d:70ms">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>헬스 + 유산소</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>웨이트 존 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet" data-plan="헬스 + 유산소 회원권">이 회원권으로 혜택 받아두기</button>
+      </li>
+      <li class="ev-plan ev-rv" style="--d:140ms">
+        <p class="ev-plan-chip">12월 무료</p>
+        <h3>올패스</h3>
+        <p class="ev-plan-price">가격은 상담 때 안내</p>
+        <ul><li>GX + 헬스 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
+        <button class="ev-plan-go" type="button" data-sheet="apply-sheet" data-plan="올패스 회원권">이 회원권으로 혜택 받아두기</button>
+      </li>
+    </ul>
   </section>
 
   <section class="ev-sec ev-chap" aria-label="12월에 등록하면, 12월은 그냥 다니세요">
@@ -105,36 +138,8 @@ fbq("track","PageView");
     <div class="ev-thumbs"><button type="button" data-go="0" aria-label="1번째 사진" aria-current="true"><img src="./assets/yaeum/p-weight.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="1" aria-label="2번째 사진"><img src="./assets/yaeum/r-cardio-wall.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="2" aria-label="3번째 사진"><img src="./assets/yaeum/p-plate.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="3" aria-label="4번째 사진"><img src="./assets/yaeum/r-gx.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="4" aria-label="5번째 사진"><img src="./assets/yaeum/p-machine.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="5" aria-label="6번째 사진"><img src="./assets/yaeum/r-reception.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="6" aria-label="7번째 사진"><img src="./assets/yaeum/p-cardio.jpg" alt="" loading="lazy" width="120" height="90"></button><button type="button" data-go="7" aria-label="8번째 사진"><img src="./assets/yaeum/r-pt-room.jpg" alt="" loading="lazy" width="120" height="90"></button></div>
   </section>
 
-  <section class="ev-sec ev-plans" id="plans">
-    <p class="ev-eyebrow" lang="en">MEMBERSHIP</p>
-    <h2 class="ev-rv">회원권</h2>
-    <p class="ev-body">세 가지 중에 고르세요. 12월 등록이면 셋 다 12월은 무료예요.</p>
-    <ul class="ev-plan-list">
-      <li class="ev-plan ev-rv">
-        <p class="ev-plan-chip">12월 무료</p>
-        <h3>GX + 유산소</h3>
-        <p class="ev-plan-price">가격은 상담 때 안내</p>
-        <ul><li>요가 · 줌바 · 필라테스</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
-        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
-      </li>
-      <li class="ev-plan ev-rv">
-        <p class="ev-plan-chip">12월 무료</p>
-        <h3>헬스 + 유산소</h3>
-        <p class="ev-plan-price">가격은 상담 때 안내</p>
-        <ul><li>웨이트 존 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
-        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
-      </li>
-      <li class="ev-plan ev-rv">
-        <p class="ev-plan-chip">12월 무료</p>
-        <h3>올패스</h3>
-        <p class="ev-plan-price">가격은 상담 때 안내</p>
-        <ul><li>GX + 헬스 전부</li><li>유산소 존 이용</li><li>회원권은 1월 1일 시작</li></ul>
-        <button class="ev-plan-go" type="button" data-sheet="apply-sheet">이걸로 받아두기</button>
-      </li>
-    </ul>
-  </section>
 
-  <div class="ev-marquee" aria-hidden="true"><p lang="en"><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·</span><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H ·</span></p></div>
+  <div class="ev-marquee" aria-hidden="true"><p lang="en"><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · </span><span>BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · BE:MOVE GYM YAEUM · RENEWAL OPEN 12.04 · 24H · </span></p></div>
 
   <section class="ev-sec ev-zones" id="zones">
     <h2 class="ev-big ev-rv"><span>한 번 더</span><span>오고 싶은</span><span>400평대</span></h2>
@@ -203,6 +208,7 @@ fbq("track","PageView");
     <p class="ev-eyebrow">12월 리뉴얼 오픈 이벤트</p>
     <p class="ev-close-big"><span>12월 31일까지</span></p>
     <p class="ev-seat ev-seat--center"><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span></p>
+    <span class="ev-cd ev-cd--close" data-cd-box data-ended="12월 혜택은 마감됐어요"><span class="ev-cd-l">12월 혜택 마감까지</span> <span class="ev-cd-t pv-t" data-countdown="2026-12-31T23:59:59+09:00">--일 --:--:--</span></span>
   </section>
 </main>
 <footer class="bf">
@@ -213,19 +219,20 @@ fbq("track","PageView");
   <p><a href="privacy/">개인정보처리방침</a></p>
 </footer>
 
-<div class="ev-float"><button class="ev-float-go" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button></div>
+<div class="ev-float"><span class="ev-cd ev-cd--float" data-cd-box data-ended="12월 혜택 마감"><span class="ev-cd-l">마감까지</span> <span class="ev-cd-t pv-t" data-countdown="2026-12-31T23:59:59+09:00">--일 --:--:--</span></span><button class="ev-float-go" type="button" data-sheet="apply-sheet">오픈 혜택 받아두기 (무료)</button></div>
 
 <dialog class="sheet pv-sheet of-sheet ev-sheet" id="apply-sheet" aria-label="오픈 혜택 받아두기">
   <button class="sheet-close" type="button" aria-label="닫기">닫기</button>
   <div class="sheet-body">
     <h3>오픈 혜택 받아두기</h3>
-    <p class="pv-sheet-seat"><span><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span></span> · 12월 31일까지</p>
+    <p class="pv-sheet-seat"><span><span data-seats-roll data-noround data-cap="30">선착순 30명 · 남은 30자리</span></span> · <span class="ev-cd ev-cd--sheet" data-cd-box data-ended="12월 혜택 마감"><span class="ev-cd-l">마감까지</span> <span class="ev-cd-t pv-t" data-countdown="2026-12-31T23:59:59+09:00">--일 --:--:--</span></span></p>
     <form class="lead-form po-form" data-branch="yaeum" data-request="야음 리뉴얼 오픈 · 동반 등록" data-done-title="혜택 받아뒀어요!" data-done-body="오픈 혜택이 내 이름으로 잡혔어요. 편한 시간에 짧게 안내 전화 드릴게요. 와서 보고 마음에 들 때만 등록하세요." novalidate>
       <div class="po-fields">
         <label for="ev-name">이름</label><input id="ev-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
         <label for="ev-phone">휴대폰 번호</label><input id="ev-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
       </div>
       <fieldset class="po-opt pv-visit"><legend>몇 명이서 오세요? (선택)</legend><div class="chips"><label><input type="radio" name="perk" value="혼자"><span>혼자예요</span></label><label><input type="radio" name="perk" value="둘이"><span>둘이예요</span></label></div></fieldset>
+      <fieldset class="po-opt pv-visit"><legend>관심 회원권 (선택)</legend><div class="chips"><label><input type="radio" name="interest" value="GX + 유산소 회원권"><span>GX + 유산소</span></label><label><input type="radio" name="interest" value="헬스 + 유산소 회원권"><span>헬스 + 유산소</span></label><label><input type="radio" name="interest" value="올패스 회원권"><span>올패스</span></label></div></fieldset>
       <fieldset class="po-opt pv-visit"><legend>통화 편한 시간 (선택)</legend><div class="chips"><label><input type="radio" name="contact" value="오전"><span>오전</span></label><label><input type="radio" name="contact" value="오후"><span>오후</span></label><label><input type="radio" name="contact" value="저녁 (~20시)"><span>저녁 (~20시)</span></label></div></fieldset>
       <label class="consent"><input type="checkbox" name="consent_privacy" required><span>[필수] 개인정보 수집·이용 동의 (이름, 휴대폰 번호 / 혜택 안내 / 마지막 상담일로부터 3년 보관) <a href="privacy/">전문 보기</a></span></label>
       <label class="consent"><input type="checkbox" name="consent_marketing"><span>[선택] 이벤트·혜택 문자 수신 동의</span></label>

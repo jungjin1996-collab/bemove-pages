@@ -21,7 +21,7 @@
 .bf-mark { width: 72px; margin-bottom: 14px; opacity: .7; }
 
 /* 1. 첫 화면: 렌더링 + 지점명 + 큰 두 줄 + 오픈 날짜 */
-.ev-hero { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--tabs)); padding: calc(var(--top) + 40px) var(--edge) 34px; background: var(--bg) var(--img) center / cover no-repeat; background-position: var(--pos, center); }
+.ev-hero { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--tabs)); padding: calc(var(--top) + 40px) var(--edge) 146px; background: var(--bg) var(--img) center / cover no-repeat; background-position: var(--pos, center); }
 .ev-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 12, 10, .2) 0%, rgba(13, 12, 10, .05) 28%, rgba(13, 12, 10, .82) 58%, var(--bg) 92%); }
 .ev-hero-in { position: relative; width: 100%; }
 .ev-branch { color: var(--o); font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
@@ -111,6 +111,33 @@
 .ev-plan-go { display: block; width: 100%; min-height: 48px; margin-top: 20px; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s; }
 .ev-plan-go:hover { transform: translateY(-2px); background: #f2ede6; }
 .ev-plan-go:active { transform: translateY(1px); }
+/* v2.1: 회원권을 혜택 바로 아래로 올리고 강조 (대표님 12-03) */
+.ev-plans { padding-top: 40px; }
+.ev-plan { border: 2px solid var(--o); background: linear-gradient(160deg, #3a1d0c 0%, #1b1410 60%); box-shadow: 0 0 0 1px rgba(236, 102, 42, .25), 0 14px 34px rgba(236, 102, 42, .14); }
+.ev-plan-go { background: var(--o); color: #000; font-size: 16px; font-weight: 900; min-height: 54px; }
+.ev-plan-go:hover { background: #ff7a3d; }
+
+/* 마감 카운트다운 (첫 화면 아래 띠·떠 있는 버튼 위·신청 창·마지막 구간) */
+.ev-clock { padding: 22px var(--edge) 24px; background: var(--o); color: #000; text-align: center; }
+.ev-clock-l { font-size: 15px; font-weight: 800; }
+.ev-clock-t { margin-top: 2px; font-size: clamp(38px, 11.5vw, 56px); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ev-clock-t small { font-size: .42em; margin: 0 6px 0 2px; }
+.ev-clock-t i { font-style: normal; margin: 0 1px; opacity: .55; }
+.ev-clock-t em { font-style: normal; }
+.ev-clock.is-ended { font-size: 22px; font-weight: 900; }
+/* 주황 바탕 위에서는 숫자·쌍점·글자 모두 검정, 초만 흰색 (기본 pv-t는 주황 숫자라 안 보임) */
+.ev-clock-t.pv-t b, .ev-clock-t.pv-t i, .ev-clock-t.pv-t small, .ev-cd--close .pv-t b, .ev-cd--close .pv-t i, .ev-cd--close .pv-t small { color: #000; }
+.ev-clock-t.pv-t em, .ev-cd--close .pv-t em { color: #fff; }
+.ev-clock-t.pv-t small { font-size: .42em; }
+.ev-cd--close .ev-cd-l { margin-right: 6px; }
+.ev-cd { white-space: nowrap; }
+.ev-cd .pv-t small { font-size: .85em; margin: 0 3px 0 1px; }
+.ev-cd .pv-t i, .ev-cd .pv-t em { font-style: normal; }
+.ev-cd .pv-t .sg, .ev-cd .pv-t b.sg { width: auto; min-width: 0; }
+.ev-cd--float { display: block; width: max-content; margin: 0 auto 8px; padding: 6px 14px; border-radius: 999px; background: rgba(13, 12, 10, .88); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); pointer-events: auto; }
+.ev-cd--float .ev-cd-t { color: var(--o); }
+.ev-cd--close { display: block; margin-top: 10px; font-size: 17px; font-weight: 900; }
+.ev-cd--sheet .ev-cd-t { color: var(--o); }
 
 /* 7. 흐르는 띠 */
 .ev-marquee { overflow: hidden; background: var(--o); color: #000; }
