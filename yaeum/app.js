@@ -104,7 +104,7 @@
         if (!CAN_ALERT) return Promise.resolve();
         return fetch(CONFIG.alertUrl, {
           method: 'POST', mode: 'no-cors', keepalive: true,
-          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
+          body: JSON.stringify({ branch: form.dataset.branch, name: name, phone: phone, visit: data.getAll('visit'), interests: data.getAll('interest'), trainer: data.getAll('trainer'), contact: data.getAll('contact'), perk: data.getAll('perk'), history: data.getAll('history'), time: data.getAll('time'), utm_source: tr.utm_source || '', utm_medium: tr.utm_medium || '', utm_campaign: tr.utm_campaign || '', fbclid: tr.fbclid ? 1 : '', promo: CONFIG.promo || '', referrer_host: (tr.referrer_host || '').split('//').pop().split('/')[0] })
         }).catch(function () {});
       }
 
@@ -269,6 +269,19 @@
     fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent(CONFIG.branch)).then(function (r) { return r.json(); }).then(function (j) {
       var taken = Number(j.taken) || 0;
       rolls.forEach(function (el) { el.textContent = (Math.floor(taken / (Number(el.dataset.size) || 40)) + 1) + '차'; });
+    }).catch(function () {});
+  }
+
+  // 이벤트별 남은 자리 (구영 3주년 2차처럼 차수마다 자리 수가 다를 때). 실제 신청 수로만 줄어듦: ?count=promo_<이벤트>
+  var seats = document.querySelectorAll('[data-seats]');
+  if (seats.length && CONFIG.alertUrl && CONFIG.promo && !LOCAL) {
+    fetch(CONFIG.alertUrl + '?count=' + encodeURIComponent('promo_' + CONFIG.promo)).then(function (r) { return r.json(); }).then(function (j) {
+      var taken = Number(j.taken) || 0;
+      seats.forEach(function (el) {
+        var left = Math.max(0, Number(el.dataset.cap) - Math.max(0, taken - Number(el.dataset.from)));
+        el.textContent = left > 0 ? left + '자리' : '마감';
+        if (!left) el.classList.add('is-full');
+      });
     }).catch(function () {});
   }
 
