@@ -21,7 +21,7 @@
 .bf-mark { width: 72px; margin-bottom: 14px; opacity: .7; }
 
 /* 1. 첫 화면: 렌더링 + 지점명 + 큰 두 줄 + 오픈 날짜 */
-.ev-hero { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--tabs)); padding: calc(var(--top) + 40px) var(--edge) 146px; background: var(--bg) var(--img) center / cover no-repeat; background-position: var(--pos, center); }
+.ev-hero { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--tabs)); padding: calc(var(--top) + 40px) var(--edge) 104px; background: var(--bg) var(--img) center / cover no-repeat; background-position: var(--pos, center); }
 .ev-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 12, 10, .2) 0%, rgba(13, 12, 10, .05) 28%, rgba(13, 12, 10, .82) 58%, var(--bg) 92%); }
 .ev-hero-in { position: relative; width: 100%; }
 .ev-branch { color: var(--o); font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
@@ -134,8 +134,14 @@
 .ev-cd .pv-t small { font-size: .85em; margin: 0 3px 0 1px; }
 .ev-cd .pv-t i, .ev-cd .pv-t em { font-style: normal; }
 .ev-cd .pv-t .sg, .ev-cd .pv-t b.sg { width: auto; min-width: 0; }
-.ev-cd--float { display: block; width: max-content; margin: 0 auto 8px; padding: 6px 14px; border-radius: 999px; background: rgba(13, 12, 10, .88); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); pointer-events: auto; }
-.ev-cd--float .ev-cd-t { color: var(--o); }
+.ev-float .ev-float-go { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; line-height: 1.2; }
+.ev-float-l { display: block; }
+/* 버튼 안 둘째 줄: 숫자 자리 고정(tabular), 마감 뒤엔 문장으로 바뀜 */
+.ev-cd--float { display: block; font-size: 13px; font-weight: 800; color: rgba(0, 0, 0, .72); }
+.ev-cd--float .pv-t { font-size: 13px; }
+.ev-cd--float .pv-t b, .ev-cd--float .pv-t i, .ev-cd--float .pv-t small, .ev-cd--float .pv-t em { color: #000; }
+.ev-cd--float .pv-t small { font-size: 1em; }
+
 .ev-cd--close { display: block; margin-top: 10px; font-size: 17px; font-weight: 900; }
 .ev-cd--sheet .ev-cd-t { color: var(--o); }
 
@@ -223,3 +229,6 @@
   .ev *, .ev-float-go { transition: none !important; }
   .ev-marquee p { animation: none; }
 }
+/* 카운트다운 숫자 자리 고정: 숫자마다 같은 폭, 순서(28일 07:15:32)가 바뀌지 않게 */
+.ev .pv-t .dg { display: inline-block; width: .64em; text-align: center; }
+.ev .pv-t .sg, .ev .pv-t b.sg { width: auto; min-width: 0; }
