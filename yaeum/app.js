@@ -113,7 +113,8 @@
       submit.disabled = true;
       submit.textContent = '접수 중입니다';
       // 키 이름은 Formula X 폼 질문 key 와 같아야 응답 목록에 제목대로 보인다.
-      (CONNECTED ? rpc('marketing_submit_form', {
+      // 12/18: Formula X 저장이 10초 안에 안 끝나면 실패로 보고 알림(시트·텔레그램)은 그대로 보냄
+      var saveCall = CONNECTED ? rpc('marketing_submit_form', {
         p_payload: Object.assign({
           response_data: {
             name: name,
@@ -132,13 +133,16 @@
           source_context: Object.assign({ landing: 'bemove-landing', branch: form.dataset.branch, page: location.href }, tracking()),
           consent_marketing: !!data.get('consent_marketing')
         }, tracking())
-      }) : Promise.resolve('alert-only')).then(function (responseId) {
+      }) : Promise.resolve('alert-only');
+      Promise.race([saveCall, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 10000); })]).then(function (responseId) {
         if (!responseId) throw new Error('no_response_id');
         // 메타 픽셀 Lead: Formula X 저장이 성공했을 때만. 이름·번호 같은 개인정보는 보내지 않는다.
         if (CONNECTED && responseId !== 'alert-only') pixel('track', 'Lead', CONFIG.slug ? { content_name: CONFIG.slug } : null);
         sendAlert();
         showDone(doneTitle, doneBody);
       }).catch(function () {
+        // 12/18: Formula X 저장이 실패해도 알림(시트·텔레그램)이 가면 고객은 접수된 것 → 지점이 전화로 이어 감
+        if (CAN_ALERT) { sendAlert(); showDone(doneTitle, doneBody); return; }
         submit.disabled = false;
         submit.textContent = label;
         error.textContent = '접수에 실패했습니다. 잠시 후 다시 시도하거나 전화로 문의해 주세요.';
